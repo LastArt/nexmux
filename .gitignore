@@ -1,6 +1,8 @@
 *
 !.gitignore
 !index.html
+!site.css
+!site.js
 !README.md
 !docs/
 !docs/images/
