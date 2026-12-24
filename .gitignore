@@ -1,0 +1,10 @@
+*
+!.gitignore
+!index.html
+!README.md
+!docs/
+!docs/images/
+!docs/images/*.png
+!docs/images/*.ico
+!docs/releases/
+!docs/releases/*.md
