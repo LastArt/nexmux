@@ -9,7 +9,7 @@
 <p align="center">Терминал · Проводники · Монитор · nexmux bot</p>
 
 <p align="center">
-  <a href="https://github.com/LastArt/nexmux/releases/tag/v0.7.4">Скачать v0.7.4</a> ·
+  <a href="https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64.exe">Скачать для Windows</a> ·
   <a href="docs/releases/v0.7.4.md">Описание выпуска</a> ·
   <a href="#возможности-nexmux">Возможности</a> ·
   <a href="#что-стоит-учитывать">Ограничения</a>
@@ -38,7 +38,9 @@ nexmux — бесплатный клиент для Windows и Linux, котор
 
 ## Скачать
 
-**v0.7.4** подготовлена для **Windows 10/11 x64** и **Linux x64**. Для Windows есть portable EXE без установки; для Linux — AppImage и DEB. После публикации файлы и SHA-256 будут доступны во вложениях GitHub Release и в [описании выпуска](docs/releases/v0.7.4.md). **macOS — скоро.**
+**v0.7.4** доступна для **Windows 10/11 x64** и **Linux x64**. Для Windows есть portable EXE без установки; для Linux — AppImage и DEB. Контрольные суммы SHA-256 указаны в [описании выпуска](docs/releases/v0.7.4.md). **macOS — скоро.**
+
+[Windows EXE](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64.exe) · [Linux AppImage](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-x86_64.AppImage) · [Linux DEB](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-amd64.deb) · [Контрольные суммы](docs/releases/v0.7.4.md)
 
 nexmux проверяет новые выпуски при запуске и каждые 15 минут. Когда новая версия доступна, нажмите **Обновить** в уведомлении. На Windows новая portable версия заменяет текущий EXE после его закрытия; если каталог недоступен для записи, она запускается из каталога обновлений пользователя. На Linux AppImage запускается из каталога обновлений, а DEB открывается для установки системным приложением. Перед обновлением завершите передачи файлов и сохраните работу в терминале. Профили остаются на компьютере: в `%APPDATA%\ssh-pilot` на Windows и в каталоге данных `nexmux` на Linux.
 
@@ -69,7 +71,7 @@ nexmux проверяет новые выпуски при запуске и к�
 
 К запросу боту можно прикрепить до четырёх файлов кнопкой со скрепкой, перетащить их в поле ввода или вставить изображение через `Ctrl+V`. Поддерживаются изображения PNG/JPEG/WebP (до 3 МБ), текст UTF-8 (до 64 КБ) и PDF (до 4 МБ, только OpenAI API и Anthropic API); всего до 8 МБ на запрос. Содержимое вложений отправляется провайдеру с текущим запросом и не сохраняется в истории; в истории остаются только имена и размеры.
 
-После публикации скачайте приложение со [страницы релиза](https://github.com/LastArt/nexmux/releases/tag/v0.7.4) и сверьте контрольную сумму с [заметками выпуска](docs/releases/v0.7.4.md).
+Скачайте нужную сборку по прямой ссылке выше и сверьте контрольную сумму с [заметками выпуска](docs/releases/v0.7.4.md).
 
 ## Что стоит учитывать
 
