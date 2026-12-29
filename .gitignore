@@ -8,5 +8,7 @@
 !docs/images/
 !docs/images/*.png
 !docs/images/*.ico
+!docs/images/features/
+!docs/images/features/*.png
 !docs/releases/
 !docs/releases/*.md

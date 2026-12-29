@@ -17,6 +17,11 @@
     const screenshot = `docs/images/workspace-${dark ? 'dark' : 'light'}.png?v=0.7.4`;
     image.src = screenshot;
     link.href = screenshot;
+    for (const shot of document.querySelectorAll('[data-shot]')) {
+      const path = `docs/images/features/${shot.dataset.shot}-${dark ? 'dark' : 'light'}.png`;
+      if (shot.tagName === 'IMG') shot.src = path;
+      else if (shot.tagName === 'A') shot.href = path;
+    }
     themeMeta.content = dark ? '#151b24' : '#f5f8fb';
   }
 
@@ -30,5 +35,45 @@
       url.searchParams.set('theme', theme);
       history.replaceState(history.state, '', url);
     } catch { /* The selected theme still works without URL updates. */ }
+  });
+
+  const starPrompt = document.getElementById('star-prompt');
+  const starClose = document.getElementById('star-prompt-close');
+  const starLink = document.getElementById('star-prompt-link');
+  const starConfirm = document.getElementById('star-prompt-confirm');
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('nexmux-star-prompt-dismissed') === 'true'; } catch { /* A private window may deny storage. */ }
+  try { dismissed ||= localStorage.getItem('nexmux-star-prompt-completed') === 'true'; } catch { /* The current page can still show the invitation. */ }
+  if (!dismissed) {
+    let shown = false;
+    const show = () => {
+      if (shown || document.visibilityState !== 'visible') return;
+      shown = true;
+      starPrompt.hidden = false;
+    };
+    const featureSection = document.getElementById('features');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        setTimeout(show, 8000);
+      }, { threshold: 0.05 });
+      observer.observe(featureSection);
+    }
+    setTimeout(show, 30000);
+  }
+  const dismissStarPrompt = () => {
+    starPrompt.hidden = true;
+    try { sessionStorage.setItem('nexmux-star-prompt-dismissed', 'true'); } catch { /* The current page still closes the prompt. */ }
+  };
+  starClose.addEventListener('click', dismissStarPrompt);
+  starLink.addEventListener('click', () => {
+    starLink.hidden = true;
+    starConfirm.hidden = false;
+    document.getElementById('star-prompt-message').textContent = 'Если вы поставили звезду, подтвердите это здесь — и напоминание больше не появится.';
+  });
+  starConfirm.addEventListener('click', () => {
+    try { localStorage.setItem('nexmux-star-prompt-completed', 'true'); } catch { /* The current page still closes the prompt. */ }
+    dismissStarPrompt();
   });
 })();
