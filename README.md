@@ -15,9 +15,9 @@
   <a href="#что-стоит-учитывать">Ограничения</a>
 </p>
 
-![Рабочее окно nexmux: терминал, проводники, монитор и бот](docs/images/workspace-dark.png)
+![Светлая тема nexmux: терминал, проводники, монитор и бот](docs/images/workspace-light.png)
 
-<p align="center"><sub>Терминал, проводники, монитор и бот на демонстрационных данных.</sub></p>
+<p align="center"><sub>Терминал, проводники, монитор и бот на демонстрационных данных. <a href="https://lastart.github.io/nexmux/?theme=dark">Посмотреть тёмную тему</a>.</sub></p>
 
 ## Возможности nexmux
 
