@@ -40,6 +40,7 @@
   const starPrompt = document.getElementById('star-prompt');
   const starClose = document.getElementById('star-prompt-close');
   const starLink = document.getElementById('star-prompt-link');
+  const inlineStarLink = document.getElementById('star-inline-link');
   const starConfirm = document.getElementById('star-prompt-confirm');
   let dismissed = false;
   try { dismissed = sessionStorage.getItem('nexmux-star-prompt-dismissed') === 'true'; } catch { /* A private window may deny storage. */ }
@@ -47,7 +48,7 @@
   if (!dismissed) {
     let shown = false;
     const show = () => {
-      if (shown || document.visibilityState !== 'visible') return;
+      if (shown || dismissed || document.visibilityState !== 'visible') return;
       shown = true;
       starPrompt.hidden = false;
     };
@@ -63,15 +64,22 @@
     setTimeout(show, 30000);
   }
   const dismissStarPrompt = () => {
+    dismissed = true;
     starPrompt.hidden = true;
     try { sessionStorage.setItem('nexmux-star-prompt-dismissed', 'true'); } catch { /* The current page still closes the prompt. */ }
   };
   starClose.addEventListener('click', dismissStarPrompt);
-  starLink.addEventListener('click', () => {
+  const showStarConfirmation = () => {
+    let completed = false;
+    try { completed = localStorage.getItem('nexmux-star-prompt-completed') === 'true'; } catch { /* Confirmation can still appear without storage. */ }
+    if (completed) return;
+    starPrompt.hidden = false;
     starLink.hidden = true;
     starConfirm.hidden = false;
     document.getElementById('star-prompt-message').textContent = 'Если вы поставили звезду, подтвердите это здесь — и напоминание больше не появится.';
-  });
+  };
+  starLink.addEventListener('click', showStarConfirmation);
+  inlineStarLink.addEventListener('click', showStarConfirmation);
   starConfirm.addEventListener('click', () => {
     try { localStorage.setItem('nexmux-star-prompt-completed', 'true'); } catch { /* The current page still closes the prompt. */ }
     dismissStarPrompt();
