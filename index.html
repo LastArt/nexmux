@@ -8,7 +8,7 @@
   <link rel="icon" href="docs/images/favicon.ico" sizes="any">
   <link rel="preload" as="image" href="docs/images/workspace-light.png?v=0.7.4">
   <title>nexmux — SSH, SFTP, монитор и AI-помощник</title>
-  <link rel="stylesheet" href="site.css?v=0.7.4-6">
+  <link rel="stylesheet" href="site.css?v=0.7.4-8">
 </head>
 <body>
   <header class="site-header">
@@ -116,12 +116,19 @@
   </main>
 
   <footer class="site-footer"><div class="footer-inner wrap"><span>nexmux · SSH/SFTP для Windows и Linux</span><div class="footer-links"><a href="https://github.com/LastArt/nexmux/releases">Выпуски</a><a href="https://github.com/LastArt/nexmux/issues">Сообщить об ошибке</a></div></div></footer>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title">
+    <div class="image-dialog-content">
+      <div class="image-dialog-head"><strong id="image-dialog-title">Снимок nexmux</strong><button id="image-dialog-close" type="button" aria-label="Закрыть снимок">×</button></div>
+      <img id="image-dialog-image" alt="">
+      <p>Интерфейс nexmux · демонстрационные данные</p>
+    </div>
+  </dialog>
   <aside id="star-prompt" class="star-prompt" aria-label="Поддержать nexmux на GitHub" hidden>
     <div class="star-prompt-head"><span class="star-prompt-icon" aria-hidden="true">☆</span><strong>Нравится nexmux?</strong><button id="star-prompt-close" type="button" aria-label="Закрыть приглашение">×</button></div>
-    <p id="star-prompt-message">Поставьте звезду на GitHub — это поможет другим найти проект.</p>
+    <p>Если nexmux вам полезен, вы можете поставить звезду на GitHub.</p>
     <a id="star-prompt-link" class="button button-primary button-small" href="https://github.com/LastArt/nexmux" target="_blank" rel="noopener noreferrer">Поставить звезду</a>
-    <button id="star-prompt-confirm" class="button button-primary button-small" type="button" hidden>Я поставил звезду</button>
+    <button id="star-prompt-confirm" class="button button-primary button-small" type="button" hidden>Я уже поставил звезду</button>
   </aside>
-  <script src="site.js?v=0.7.4-6"></script>
+  <script src="site.js?v=0.7.4-8"></script>
 </body>
 </html>

@@ -37,51 +37,66 @@
     } catch { /* The selected theme still works without URL updates. */ }
   });
 
+  const imageDialog = document.getElementById('image-dialog');
+  const dialogImage = document.getElementById('image-dialog-image');
+  const fitImageDialog = (width) => { imageDialog.style.width = `${Math.min(1500, Math.max(460, width || 700))}px`; };
+  dialogImage.addEventListener('load', () => { if (imageDialog.open) fitImageDialog(dialogImage.naturalWidth); });
+  let imageReturnFocus;
+  for (const imageLink of document.querySelectorAll('#showcase-link, .feature-shot-link')) {
+    imageLink.setAttribute('aria-haspopup', 'dialog');
+    imageLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      const sourceImage = imageLink.querySelector('img');
+      imageReturnFocus = imageLink;
+      dialogImage.src = imageLink.href;
+      dialogImage.alt = sourceImage.alt;
+      document.getElementById('image-dialog-title').textContent = imageLink.closest('article')?.querySelector('h3')?.textContent || 'Рабочее окно nexmux';
+      fitImageDialog(sourceImage.naturalWidth || dialogImage.naturalWidth);
+      imageDialog.showModal();
+      document.getElementById('image-dialog-close').focus();
+    });
+  }
+  document.getElementById('image-dialog-close').addEventListener('click', () => imageDialog.close());
+  imageDialog.addEventListener('click', (event) => { if (event.target === imageDialog) imageDialog.close(); });
+  imageDialog.addEventListener('close', () => imageReturnFocus?.focus());
+
   const starPrompt = document.getElementById('star-prompt');
   const starClose = document.getElementById('star-prompt-close');
   const starLink = document.getElementById('star-prompt-link');
   const inlineStarLink = document.getElementById('star-inline-link');
   const starConfirm = document.getElementById('star-prompt-confirm');
   let dismissed = false;
+  let completed = false;
+  let visited = false;
   try { dismissed = sessionStorage.getItem('nexmux-star-prompt-dismissed') === 'true'; } catch { /* A private window may deny storage. */ }
-  try { dismissed ||= localStorage.getItem('nexmux-star-prompt-completed') === 'true'; } catch { /* The current page can still show the invitation. */ }
-  if (!dismissed) {
-    let shown = false;
-    const show = () => {
-      if (shown || dismissed || document.visibilityState !== 'visible') return;
-      shown = true;
-      starPrompt.hidden = false;
-    };
-    const featureSection = document.getElementById('features');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        setTimeout(show, 8000);
-      }, { threshold: 0.05 });
-      observer.observe(featureSection);
-    }
-    setTimeout(show, 30000);
-  }
-  const dismissStarPrompt = () => {
-    dismissed = true;
-    starPrompt.hidden = true;
-    try { sessionStorage.setItem('nexmux-star-prompt-dismissed', 'true'); } catch { /* The current page still closes the prompt. */ }
+  try {
+    completed = localStorage.getItem('nexmux-star-prompt-completed') === 'true';
+    visited = localStorage.getItem('nexmux-star-prompt-visited') === 'true';
+  } catch { /* The invitation still works for this page. */ }
+  const renderStarPrompt = () => {
+    starPrompt.hidden = completed || dismissed;
+    starLink.hidden = visited;
+    starConfirm.hidden = !visited;
   };
-  starClose.addEventListener('click', dismissStarPrompt);
-  const showStarConfirmation = () => {
-    let completed = false;
-    try { completed = localStorage.getItem('nexmux-star-prompt-completed') === 'true'; } catch { /* Confirmation can still appear without storage. */ }
+  renderStarPrompt();
+  const markStarVisit = () => {
     if (completed) return;
-    starPrompt.hidden = false;
-    starLink.hidden = true;
-    starConfirm.hidden = false;
-    document.getElementById('star-prompt-message').textContent = 'Если вы поставили звезду, подтвердите это здесь — и напоминание больше не появится.';
+    visited = true;
+    dismissed = false;
+    try { localStorage.setItem('nexmux-star-prompt-visited', 'true'); } catch { /* The button still updates on this page. */ }
+    try { sessionStorage.removeItem('nexmux-star-prompt-dismissed'); } catch { /* The invitation still reopens on this page. */ }
+    renderStarPrompt();
   };
-  starLink.addEventListener('click', showStarConfirmation);
-  inlineStarLink.addEventListener('click', showStarConfirmation);
+  starClose.addEventListener('click', () => {
+    dismissed = true;
+    try { sessionStorage.setItem('nexmux-star-prompt-dismissed', 'true'); } catch { /* The invitation still closes on this page. */ }
+    renderStarPrompt();
+  });
+  starLink.addEventListener('click', markStarVisit);
+  inlineStarLink.addEventListener('click', markStarVisit);
   starConfirm.addEventListener('click', () => {
+    completed = true;
     try { localStorage.setItem('nexmux-star-prompt-completed', 'true'); } catch { /* The current page still closes the prompt. */ }
-    dismissStarPrompt();
+    renderStarPrompt();
   });
 })();
