@@ -25,5 +25,10 @@
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(theme);
     try { localStorage.setItem('nexmux-site-theme', theme); } catch { /* Theme still works without storage. */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('theme', theme);
+      history.replaceState(history.state, '', url);
+    } catch { /* The selected theme still works without URL updates. */ }
   });
 })();
