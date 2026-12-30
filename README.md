@@ -9,7 +9,7 @@
 <p align="center">Терминал · Проводники · Монитор · nexmux bot</p>
 
 <p align="center">
-  <a href="https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64.exe">Скачать для Windows</a> ·
+  <a href="https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64-setup.exe">Скачать для Windows</a> ·
   <a href="docs/releases/v0.7.4.md">Описание выпуска</a> ·
   <a href="#возможности-nexmux">Возможности</a> ·
   <a href="#что-стоит-учитывать">Ограничения</a>
@@ -38,11 +38,11 @@ nexmux — бесплатный клиент для Windows и Linux, котор
 
 ## Скачать
 
-**v0.7.4** доступна для **Windows 10/11 x64** и **Linux x64**. Для Windows есть portable EXE без установки; для Linux — AppImage и DEB. Контрольные суммы SHA-256 указаны в [описании выпуска](docs/releases/v0.7.4.md). **macOS — скоро.**
+**v0.7.4** доступна для **Windows 10/11 x64** и **Linux x64**. Для Windows есть установщик с ярлыками и удалением через систему, а также portable EXE без установки; для Linux — AppImage и DEB. Контрольные суммы SHA-256 указаны в [описании выпуска](docs/releases/v0.7.4.md). **macOS — скоро.**
 
-[Windows EXE](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64.exe) · [Linux AppImage](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-x86_64.AppImage) · [Linux DEB](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-amd64.deb) · [Контрольные суммы](docs/releases/v0.7.4.md)
+[Установщик Windows](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64-setup.exe) · [Portable EXE](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-windows-x64.exe) · [Linux AppImage](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-x86_64.AppImage) · [Linux DEB](https://github.com/LastArt/nexmux/releases/download/v0.7.4/nexmux-0.7.4-linux-amd64.deb) · [Контрольные суммы](docs/releases/v0.7.4.md)
 
-nexmux проверяет новые выпуски при запуске и каждые 15 минут. Когда новая версия доступна, нажмите **Обновить** в уведомлении. На Windows новая portable версия заменяет текущий EXE после его закрытия; если каталог недоступен для записи, она запускается из каталога обновлений пользователя. На Linux AppImage запускается из каталога обновлений, а DEB открывается для установки системным приложением. Перед обновлением завершите передачи файлов и сохраните работу в терминале. Профили остаются на компьютере: в `%APPDATA%\ssh-pilot` на Windows и в каталоге данных `nexmux` на Linux.
+nexmux проверяет новые выпуски при запуске и каждые 15 минут. Когда новая версия доступна, нажмите **Обновить** в уведомлении. Установленная версия Windows загружает и запускает следующий установщик. Для ранее опубликованных portable EXE v0.6.0 и v0.7.4 переход на установщик выполняется вручную. На Linux AppImage запускается из каталога обновлений, а DEB открывается для установки системным приложением. Перед обновлением завершите передачи файлов и сохраните работу в терминале. Профили остаются на компьютере: в `%APPDATA%\ssh-pilot` на Windows и в каталоге данных `nexmux` на Linux.
 
 Если установленная версия не предлагает обновление, скачайте новый выпуск вручную. Проверка обновлений появилась в v0.6.0.
 
